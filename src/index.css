@@ -64,11 +64,14 @@
   }
 
   html,
-  body {
+  body,
+  #root {
     background-color: var(--bg-main);
     color: var(--text-primary);
     font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
   }
 
   h1, h2, h3, .font-heading {
@@ -123,6 +126,10 @@
 
 /* Print Styles */
 @media print {
+  html, body, #root, main {
+    height: auto !important;
+    overflow: visible !important;
+  }
   aside, header, .no-print {
     display: none !important;
   }

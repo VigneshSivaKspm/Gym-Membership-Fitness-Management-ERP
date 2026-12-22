@@ -55,7 +55,7 @@ export function Sidebar() {
   const renderContent = (isMobile = false) => {
     const collapsed = isMobile ? false : sidebarCollapsed;
     return (
-      <div className="flex h-full flex-col bg-[var(--bg-sidebar)] text-[var(--sidebar-text)]">
+      <div className="flex h-full min-h-0 flex-col bg-[var(--bg-sidebar)] text-[var(--sidebar-text)]">
         {/* Top Brand Header */}
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--sidebar-border)] px-3.5">
           <NavLink
@@ -108,7 +108,7 @@ export function Sidebar() {
         )}
 
         {/* Navigation Groups */}
-        <nav className="flex-1 overflow-y-auto px-2 py-2 space-y-1">
+        <nav className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-2 py-2 space-y-1">
           {visibleGroups.map((group) => {
             const isOpen = openGroups[group.id] || group.items.some((i) => location.pathname === i.path);
             if (collapsed) {
@@ -215,18 +215,18 @@ export function Sidebar() {
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          'hidden md:block shrink-0 border-r border-[var(--sidebar-border)] transition-all duration-200',
+          'hidden md:flex h-full shrink-0 flex-col border-r border-[var(--sidebar-border)] transition-all duration-200',
           sidebarCollapsed ? 'w-[72px]' : 'w-[264px]'
         )}
       >
-        <div className="sticky top-0 h-screen">{renderContent(false)}</div>
+        {renderContent(false)}
       </aside>
 
       {/* Mobile Drawer */}
       {mobileNavOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
+        <div className="fixed inset-0 z-50 flex h-[100dvh] md:hidden">
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileNavOpen(false)} />
-          <aside className="relative z-10 h-full w-[280px] max-w-[85vw] shadow-2xl">
+          <aside className="relative z-10 flex h-full w-[280px] max-w-[85vw] flex-col shadow-2xl">
             {renderContent(true)}
           </aside>
         </div>
