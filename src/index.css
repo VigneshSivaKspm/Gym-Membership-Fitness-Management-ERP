@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Theme */
+  --bg-main: #F3F6F2;
+  --bg-sidebar: #18231D;
+  --bg-card: #FFFFFF;
+  --bg-secondary: #E8EEEA;
+  --primary: #315F26;
+  --primary-hover: #264C1E;
+  --primary-text: #FFFFFF;
+  --lime-accent: #C5F563;
+  --lime-accent-bg: #EFF8DA;
+  --secondary-teal: #0F766E;
+  --accent-cyan: #0369A1;
+  --status-success: #18784B;
+  --status-info: #0369A1;
+  --status-warning: #A15C08;
+  --status-error: #B42332;
+  --text-primary: #202A23;
+  --text-secondary: #516158;
+  --text-muted: #65736B;
+  --border: #DCE5DE;
+  --sidebar-text: #F4F7F5;
+  --sidebar-muted: #9DB0A5;
+  --sidebar-border: #283830;
+  --sidebar-hover: #213028;
+  --sidebar-active: #273A2E;
+}
+
+.dark {
+  /* Dark Theme — Default: The Fitness Performance Command Centre */
+  --bg-main: #101513;
+  --bg-sidebar: #151D19;
+  --bg-card: #1B2420;
+  --bg-secondary: #25302A;
+  --primary: #C5F563;
+  --primary-hover: #AEE846;
+  --primary-text: #18220C;
+  --lime-accent: #C5F563;
+  --lime-accent-bg: rgba(197, 245, 99, 0.12);
+  --secondary-teal: #38BDA7;
+  --accent-cyan: #71C9F4;
+  --status-success: #7BDCA1;
+  --status-info: #71C9F4;
+  --status-warning: #F6BD60;
+  --status-error: #F87171;
+  --text-primary: #F4F7F5;
+  --text-secondary: #B7C4BD;
+  --text-muted: #91A098;
+  --border: #34423A;
+  --sidebar-text: #F4F7F5;
+  --sidebar-muted: #91A098;
+  --sidebar-border: #25302A;
+  --sidebar-hover: #1E2923;
+  --sidebar-active: #25332B;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Barlow Semi Condensed', 'Inter', 'Noto Sans Tamil', sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Dense table mode */
+.density-compact table td,
+.density-compact table th {
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+  height: 40px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Styles */
+@media print {
+  aside, header, .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+  }
+}
